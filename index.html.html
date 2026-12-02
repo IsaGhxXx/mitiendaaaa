@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="es-MX">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PALACIO CRISTAL | Tienda Online de Bebidas Alcohólicas</title>
+  <meta name="description" content="PALACIO CRISTAL: Tienda online de tequilas, whiskies, vodkas, cervezas y licores seleccionados. Pedidos directos por WhatsApp. Venta exclusiva a mayores de 18 años en México." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="PALACIO CRISTAL | Licores y Destilados" />
+  <meta property="og:description" content="Explora el catálogo de PALACIO CRISTAL y realiza tu pedido directo por WhatsApp." />
+  <meta property="og:type" content="website" />
+
+  <!-- Tipografías modernas menos formales -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #f7f8fb;
+      --bg-card: #ffffff;
+      --bg-warm: #fffcf4;
+      --sapphire: #102a54;
+      --gold: #d4af37;
+      --gold-light: #f3d97d;
+      --gold-text: #9e7310;
+      --gold-dark: #b38718;
+      --text: #121826;
+      --text-muted: #5a6275;
+      --border: rgba(18, 24, 38, 0.1);
+      --border-gold: rgba(212, 175, 55, 0.48);
+      --danger: #dc2626;
+      --whatsapp: #25d366;
+      --whatsapp-dark: #14833e;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 12px 32px rgba(16, 24, 40, 0.08);
+      --shadow-lg: 0 22px 50px rgba(16, 24, 40, 0.14);
+      --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+      --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+      --transition: 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.locked { overflow: hidden; }
+    img { max-width: 100%; display: block; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin-inline: auto;
+    }
+
+    /* BOTONES E INPUTS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.74rem 1.35rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: transform var(--transition), background var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+
+    .btn:hover:not(:disabled) { transform: translateY(-2px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn--gold {
+      background: linear-gradient(135deg, var(--gold-light), var(--gold), var(--gold-dark));
+      color: #161103;
+      box-shadow: 0 8px 20px rgba(212, 175, 55, 0.28);
+    }
+    .btn--gold:hover:not(:disabled) { box-shadow: 0 12px 26px rgba(212, 175, 55, 0.42); }
+
+    .btn--outline {
+      background: #ffffff;
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .btn--outline:hover:not(:disabled) {
+      border-color: var(--gold);
+      color: var(--gold-text);
+      background: var(--bg-warm);
+    }
+
+    .btn--whatsapp {
+      background: #ebfbee;
+      border-color: rgba(37, 211, 102, 0.45);
+      color: var(--whatsapp-dark);
+    }
+    .btn--whatsapp:hover:not(:disabled) {
+      background: var(--whatsapp);
+      color: #ffffff;
+      border-color: var(--whatsapp);
+    }
+
+    .btn--lg { padding: 0.94rem 1.85rem; font-size: 0.98rem; }
+    .btn--full { width: 100%; }
+
+    .input, .select {
+      width: 100%;
+      padding: 0.72rem 0.95rem;
+      background: #ffffff;
+      border: 1px solid rgba(18, 24, 38, 0.16);
+      border-radius: var(--radius-sm);
+      color: var(--text);
+      outline: none;
+      transition: border-color var(--transition), box-shadow var(--transition);
+    }
+    .input:focus, .select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
+    }
+
+    /* AGE GATE */
+    .age-gate {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background: rgba(16, 24, 40, 0.72);
+      backdrop-filter: blur(10px);
+      display: grid;
+      place-items: center;
+      padding: 1.2rem;
+    }
+
+    .age-gate__card {
+      width: min(490px, 100%);
+      background: #ffffff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 2.3rem 2rem;
+      text-align: center;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .brand-emblem {
+      width: 84px;
+      height: 84px;
+      margin: 0 auto 1rem;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--sapphire);
+    }
+
+    .brand-emblem--img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand-emblem__fallback {
+      font-family: var(--font-display);
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .age-gate__eyebrow {
+      margin: 0 0 0.4rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-text);
+    }
+
+    .age-gate__title {
+      margin: 0 0 0.75rem;
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .age-gate__text {
+      color: var(--text-muted);
+      font-size: 0.94rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .age-gate__actions { display: grid; gap: 0.75rem; }
+
+    .age-gate__denied {
+      margin-top: 1.2rem;
+      padding: 0.9rem;
+      border-radius: var(--radius-sm);
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #b91c1c;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .age-gate__legal {
+      margin: 1.3rem 0 0;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    /* HEADER */
+    .top-notice {
+      background: #fdf8e7;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.32);
+      text-align: center;
+      padding: 0.45rem 1rem;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #7c590a;
+    }
+
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 76px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .brand__mark {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      overflow: hidden;
+      display: grid;
+      place-items: center;
+      background: var(--sapphire);
+      flex-shrink: 0;
+    }
+
+    .brand__mark--img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .brand__mark-fallback {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--gold-light);
+    }
+
+    .brand__text { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand__text strong {
+      font-family: var(--font-display);
+      font-size: 1.24rem;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: var(--sapphire);
+    }
+    .brand__text small {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    .nav { display: flex; gap: 1.25rem; }
+    .nav__link {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--text-muted);
+      transition: color var(--transition);
+    }
+    .nav__link:hover { color: var(--sapphire); }
+
+    .header__actions { display: flex; align-items: center; gap: 0.65rem; }
+
+    .icon-btn {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.48rem 0.75rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      cursor: pointer;
+      color: var(--text);
+      font-weight: 500;
+      transition: border-color var(--transition), color var(--transition), background var(--transition);
+    }
+    .icon-btn:hover { border-color: var(--gold); color: var(--gold-text); background: var(--bg-warm); }
+
+    .cart-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.52rem 0.9rem;
+      background: #fdf8e7;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .cart-trigger:hover { background: #faefc9; }
+
+    .cart-trigger__badge {
+      min-width: 22px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: var(--sapphire);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem;
+      cursor: pointer;
+    }
+    .hamburger span { width: 20px; height: 2px; background: var(--text); }
+
+    .mobile-drawer {
+      border-top: 1px solid var(--border);
+      background: #ffffff;
+      padding: 1rem 4%;
+    }
+    .mobile-drawer__nav { display: grid; gap: 0.75rem; }
+    .mobile-nav-link { padding: 0.45rem 0; border-bottom: 1px solid var(--border); font-weight: 500; }
+
+    /* HERO */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 4.5rem 0 4rem;
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero__backdrop { position: absolute; inset: 0; pointer-events: none; }
+    .hero__glow { position: absolute; border-radius: 50%; filter: blur(110px); }
+    .hero__glow--1 { width: 480px; height: 480px; top: -180px; right: 4%; background: rgba(16, 42, 84, 0.08); }
+    .hero__glow--2 { width: 380px; height: 380px; bottom: -160px; left: -60px; background: rgba(212, 175, 55, 0.14); }
+
+    .hero__content {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .section-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: var(--gold-text);
+      margin-bottom: 0.55rem;
+    }
+
+    .hero__title {
+      margin: 0 0 1.05rem;
+      font-family: var(--font-display);
+      font-weight: 800;
+      font-size: clamp(2.4rem, 4.8vw, 3.9rem);
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+    .hero__title span {
+      color: var(--sapphire);
+      background: linear-gradient(120deg, rgba(212, 175, 55, 0.22), rgba(212, 175, 55, 0.08));
+      padding: 0 0.25rem;
+      border-radius: 8px;
+    }
+
+    .hero__subtitle {
+      margin: 0 0 1.85rem;
+      color: var(--text-muted);
+      font-size: 1.06rem;
+      max-width: 56ch;
+    }
+
+    .hero__cta { display: flex; flex-wrap: wrap; gap: 0.9rem; margin-bottom: 2.2rem; }
+
+    .hero__trust {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      padding-top: 1.4rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .trust-pill strong { display: block; font-size: 0.92rem; color: var(--sapphire); font-family: var(--font-display); }
+    .trust-pill span { font-size: 0.82rem; color: var(--text-muted); }
+
+    .showcase-card {
+      background: #ffffff;
+      border: 1px solid var(--border-gold);
+      border-radius: var(--radius);
+      padding: 0.65rem;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .showcase-card__visual {
+      position: relative;
+      height: 410px;
+      border-radius: calc(var(--radius) - 4px);
+      overflow: hidden;
+      background: var(--sapphire);
+    }
+
+    .showcase-card__visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .showcase-card__overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 1.5rem;
+      background: linear-gradient(180deg, transparent, rgba(8, 16, 34, 0.92) 48%);
+      color: #ffffff;
+    }
+
+    .showcase-card__tag {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--gold-light);
+    }
+
+    .showcase-card__overlay p {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.42rem;
+      margin: 0.3rem 0 0.55rem;
+    }
+
+    .showcase-card__link { color: var(--gold-light); font-weight: 700; font-size: 0.9rem; }
+
+    /* SECCIONES */
+    .section { padding: 4.2rem 0; background: #ffffff; }
+    .section--soft {
+      background: var(--bg-soft);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .section--accent {
+      background: linear-gradient(180deg, var(--bg-warm), #ffffff);
+      border-top: 1px solid rgba(212, 175, 55, 0.22);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .section-head { margin-bottom: 2.1rem; }
+    .section-head--row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 1rem;
+    }
+    .section-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      font-size: clamp(1.85rem, 3vw, 2.55rem);
+      color: var(--text);
+    }
+    .section-subtitle { margin: 0.45rem 0 0; color: var(--text-muted); }
+
+    /* CATEGORÍAS */
+    .categories-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(185px, 1fr));
+      gap: 0.95rem;
+    }
+
+    .category-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.15rem 1rem;
+      text-align: left;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(16, 24, 40, 0.03);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .category-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: var(--shadow);
+    }
+    .category-card__title { display: block; font-family: var(--font-display); font-weight: 700; font-size: 1rem; margin-bottom: 0.2rem; color: var(--text); }
+    .category-card__count { font-size: 0.8rem; color: var(--text-muted); }
+
+    /* FILTROS Y PRODUCTOS */
+    .catalog-controls {
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr 1.2fr 1fr auto;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .control-group--price { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
+    .catalog-meta { margin-bottom: 1.5rem; font-size: 0.88rem; color: var(--text-muted); font-weight: 500; }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 1.35rem;
+    }
+
+    .product-card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 6px 20px rgba(16, 24, 40, 0.04);
+      transition: transform var(--transition), border-color var(--transition), box-shadow var(--transition);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold);
+      box-shadow: var(--shadow);
+    }
+
+    .product-card__media {
+      position: relative;
+      height: 265px;
+      background: #ffffff;
+      padding: 1.15rem;
+      display: grid;
+      place-items: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .product-card__media img {
+      max-height: 225px;
+      width: auto;
+      object-fit: contain;
+      transition: transform var(--transition);
+    }
+    .product-card:hover .product-card__media img { transform: scale(1.05); }
+
+    .product-card__img-missing {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      padding: 0.8rem;
+    }
+
+    .product-card__badges {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      right: 0.75rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 0.4rem;
+      pointer-events: none;
+    }
+
+    .badge {
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+    .badge--gold {
+      background: #fdf8e7;
+      border: 1px solid var(--gold);
+      color: #855e08;
+    }
+    .badge--out {
+      background: #fef2f2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+    }
+
+    .product-card__body {
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .product-card__meta {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--gold-text);
+      margin-bottom: 0.25rem;
+    }
+
+    .product-card__title {
+      margin: 0 0 0.2rem;
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.32rem;
+      line-height: 1.22;
+      color: var(--text);
+    }
+
+    .product-card__sub { font-size: 0.83rem; color: var(--text-muted); margin-bottom: 0.55rem; font-weight: 500; }
+    .product-card__desc { font-size: 0.86rem; color: var(--text-muted); margin: 0 0 1rem; flex: 1; }
+
+    .product-card__price {
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 800;
+      color: var(--sapphire);
+      margin-bottom: 0.85rem;
+    }
+    .product-card__price--pending {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      font-style: italic;
+      font-weight: 500;
+    }
+    .price-old {
+      text-decoration: line-through;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      font-weight: 500;
+      margin-right: 0.35rem;
+    }
+
+    .product-card__qty { display: flex; align-items: center; gap: 0.45rem; margin-bottom: 0.75rem; }
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .qty-btn:hover { border-color: var(--gold); }
+    .qty-input {
+      width: 54px;
+      height: 34px;
+      text-align: center;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+    }
+
+    .product-card__actions { display: grid; gap: 0.5rem; }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: #ffffff;
+      border: 1px dashed var(--border-gold);
+      border-radius: var(--radius);
+      padding: 2.5rem 1.5rem;
+      text-align: center;
+    }
+
+    /* BENEFICIOS */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1.25rem;
+    }
+    .benefit-card {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.6rem;
+    }
+    .benefit-card__num { font-family: var(--font-display); font-weight: 800; font-size: 1.9rem; color: var(--gold-text); }
+    .benefit-card h3 { margin: 0.35rem 0 0.45rem; font-family: var(--font-display); font-size: 1.1rem; font-weight: 700; }
+    .benefit-card p { margin: 0; color: var(--text-muted); font-size: 0.9rem; }
+
+    /* FOOTER */
+    .footer { background: var(--bg-soft); border-top: 1px solid var(--border); padding-top: 3.5rem; }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 2.2rem;
+      padding-bottom: 2.5rem;
+    }
+    .footer__desc, .footer__warning { color: var(--text-muted); font-size: 0.88rem; }
+    .footer__warning {
+      color: #7c590a;
+      background: #fdf8e7;
+      border-left: 3px solid var(--gold);
+      padding: 0.55rem 0.8rem;
+      border-radius: 0 8px 8px 0;
+    }
+    .footer__col h4 { margin: 0 0 0.9rem; font-family: var(--font-display); color: var(--sapphire); font-size: 1rem; font-weight: 700; }
+    .footer__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.55rem; font-size: 0.88rem; color: var(--text-muted); }
+    .footer__list a:hover, .link-btn:hover { color: var(--sapphire); text-decoration: underline; }
+    .link-btn { background: transparent; border: none; padding: 0; cursor: pointer; color: inherit; text-align: left; }
+    .footer__bottom { border-top: 1px solid var(--border); padding: 1.1rem 0; font-size: 0.8rem; color: var(--text-muted); background: #ffffff; }
+    .footer__bottom-inner { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.75rem; }
+
+    /* WHATSAPP FLOTANTE */
+    .whatsapp-float {
+      position: fixed;
+      right: 1.25rem;
+      bottom: 1.25rem;
+      z-index: 90;
+      background: var(--whatsapp);
+      color: #ffffff;
+      font-weight: 700;
+      padding: 0.8rem 1.2rem;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      box-shadow: 0 12px 28px rgba(37, 211, 102, 0.38);
+      transition: transform var(--transition);
+    }
+    .whatsapp-float:hover { transform: translateY(-3px) scale(1.02); }
+
+    /* DRAWER Y MODALES */
+    .drawer, .modal { position: fixed; inset: 0; z-index: 500; }
+    .drawer__backdrop, .modal__backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(16, 24, 40, 0.55);
+      backdrop-filter: blur(4px);
+    }
+    .drawer__panel {
+      position: absolute;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(440px, 100%);
+      background: #ffffff;
+      border-left: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-lg);
+    }
+    .drawer__header, .modal__header {
+      padding: 1.2rem 1.35rem;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+    .drawer__header h2, .modal__header h2 { margin: 0; font-family: var(--font-display); font-weight: 800; font-size: 1.5rem; }
+    .drawer__body { flex: 1; overflow-y: auto; padding: 1.2rem 1.35rem; display: grid; gap: 0.9rem; align-content: start; }
+
+    .cart-item {
+      display: grid;
+      grid-template-columns: 62px 1fr;
+      gap: 0.85rem;
+      padding: 0.85rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+    .cart-item__img {
+      width: 62px;
+      height: 76px;
+      object-fit: contain;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+    }
+    .cart-item__top { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .cart-item__controls { display: flex; align-items: center; justify-content: space-between; margin-top: 0.55rem; }
+    .drawer__footer { padding: 1.2rem 1.35rem; border-top: 1px solid var(--border); display: grid; gap: 0.75rem; background: #ffffff; }
+
+    .cart-summary__row { display: flex; justify-content: space-between; margin-bottom: 0.35rem; }
+    .cart-summary__row--total { font-size: 1.15rem; color: var(--sapphire); font-family: var(--font-display); }
+    .cart-summary__note { font-size: 0.78rem; color: var(--text-muted); margin: 0.3rem 0 0; }
+    .age-check { display: flex; gap: 0.55rem; align-items: flex-start; font-size: 0.8rem; color: var(--text-muted); }
+
+    .modal { display: grid; place-items: center; padding: 1rem; }
+    .modal__panel {
+      position: relative;
+      width: min(680px, 100%);
+      max-height: 88vh;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+    .modal__panel--wide { width: min(980px, 100%); }
+    .modal__subtitle { margin: 0.25rem 0 0; font-size: 0.85rem; color: var(--text-muted); }
+    .modal__body { padding: 1.35rem; overflow-y: auto; }
+
+    .media-importer {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+    .media-importer__box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+    }
+    .media-importer__box h4 { margin: 0 0 0.35rem; color: var(--sapphire); font-family: var(--font-display); }
+    .media-importer__box p { margin: 0 0 0.7rem; font-size: 0.82rem; color: var(--text-muted); }
+    .media-importer__status { font-size: 0.82rem; color: var(--gold-text); font-weight: 600; margin-top: 0.5rem; }
+
+    .editor-form__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.7rem;
+      margin-bottom: 0.75rem;
+    }
+    .editor-form__full { grid-column: 1 / -1; }
+    .editor-form__checks { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 0.9rem; font-size: 0.88rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 1.5rem 0; }
+
+    .editor-list-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+    }
+    .editor-list-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .editor-list { display: grid; gap: 0.75rem; }
+
+    .editor-row {
+      display: grid;
+      grid-template-columns: 1.4fr 0.85fr 0.85fr auto auto;
+      gap: 0.6rem;
+      align-items: center;
+      padding: 0.75rem;
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .legal-content h3 { color: var(--sapphire); font-family: var(--font-display); margin-top: 1.2rem; }
+
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 1.5rem;
+      transform: translateX(-50%);
+      z-index: 950;
+      background: var(--text);
+      border: 1px solid var(--gold);
+      color: #ffffff;
+      padding: 0.78rem 1.25rem;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      font-weight: 500;
+    }
+
+    @media (max-width: 1024px) {
+      .nav { display: none; }
+      .hamburger { display: flex; }
+      .hero__content { grid-template-columns: 1fr; }
+      .catalog-controls { grid-template-columns: 1fr 1fr; }
+      .footer__grid { grid-template-columns: 1fr; }
+      .media-importer { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 640px) {
+      .hide-sm { display: none; }
+      .hero__trust { grid-template-columns: 1fr; }
+      .catalog-controls { grid-template-columns: 1fr; }
+      .whatsapp-float__label { display: none; }
+      .editor-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PANTALLA DE VERIFICACIÓN DE MAYORÍA DE EDAD (+18 MÉXICO) -->
+  <div id="age-gate" class="age-gate" role="dialog" aria-modal="true" aria-labelledby="age-gate-title">
+    <div class="age-gate__card">
+      <div class="brand-emblem brand-emblem--img">
+        <img src="assets/img/logo.jpg" data-brand-logo alt="Logo PALACIO CRISTAL" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+        <span class="brand-emblem__fallback" style="display:none;">PC</span>
+      </div>
+      <p class="age-gate__eyebrow">PALACIO CRISTAL · VERIFICACIÓN LEGAL</p>
+      <h1 id="age-gate-title" class="age-gate__title">¿Eres mayor de 18 años?</h1>
+      <p class="age-gate__text">
+        Este sitio comercializa bebidas alcohólicas en los Estados Unidos Mexicanos.
+        Conforme a la Ley General de Salud, el acceso y la compra están estrictamente
+        prohibidos a menores de edad.
+      </p>
+      <div id="age-gate-actions" class="age-gate__actions">
+        <button id="btn-age-yes" class="btn btn--gold" type="button">
+          Sí, soy mayor de 18 años
+        </button>
+        <button id="btn-age-no" class="btn btn--outline" type="button">
+          No, soy menor de edad
+        </button>
+      </div>
+      <div id="age-gate-denied" class="age-gate__denied hidden" role="alert">
+        Acceso denegado. No está permitido el ingreso ni la compra de bebidas alcohólicas a menores de 18 años.
+      </div>
+      <p class="age-gate__legal">
+        EVITA EL EXCESO. Al momento de la entrega se solicitará identificación oficial vigente (INE o Pasaporte).
+      </p>
+    </div>
+  </div>
+
+  <!-- BARRA SUPERIOR LEGAL -->
+  <div class="top-notice">
+    <span>PALACIO CRISTAL · VENTA EXCLUSIVA A MAYORES DE 18 AÑOS EN MÉXICO · EVITA EL EXCESO · WHATSAPP: 442 766 6207</span>
+  </div>
+
+  <!-- HEADER / NAVEGACIÓN -->
+  <header class="header" id="header">
+    <div class="container header__inner">
+      <a href="#inicio" class="brand" aria-label="Inicio PALACIO CRISTAL">
+        <span class="brand__mark brand__mark--img">
+          <img src="assets/img/logo.jpg" data-brand-logo alt="Logo PALACIO CRISTAL" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+          <span class="brand__mark-fallback" style="display:none;">PC</span>
+        </span>
+        <span class="brand__text">
+          <strong>PALACIO CRISTAL</strong>
+          <small>Destilados, Cervezas y Licores</small>
+        </span>
+      </a>
+
+      <nav class="nav" id="main-nav" aria-label="Navegación principal">
+        <a href="#inicio" class="nav__link">Inicio</a>
+        <a href="#categorias" class="nav__link">Categorías</a>
+        <a href="#catalogo" class="nav__link">Catálogo</a>
+        <a href="#mas-vendidos" class="nav__link">Más Vendidos</a>
+        <a href="#promociones" class="nav__link">Promociones</a>
+        <a href="#beneficios" class="nav__link">Beneficios</a>
+        <a href="#contacto" class="nav__link">Contacto</a>
+      </nav>
+
+      <div class="header__actions">
+        <button id="btn-open-editor" class="icon-btn icon-btn--text" type="button" title="Editar precios, cargar PDF o logo">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span class="hide-sm">Editor / Precios</span>
+        </button>
+
+        <button id="btn-open-cart" class="cart-trigger" type="button" aria-label="Abrir carrito de compras">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="hide-sm">Carrito</span>
+          <span id="cart-badge" class="cart-trigger__badge">0</span>
+        </button>
+
+        <button id="btn-mobile-menu" class="hamburger" type="button" aria-label="Abrir menú móvil" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer hidden" aria-hidden="true">
+      <nav class="mobile-drawer__nav">
+        <a href="#inicio" class="mobile-nav-link">Inicio</a>
+        <a href="#categorias" class="mobile-nav-link">Categorías</a>
+        <a href="#catalogo" class="mobile-nav-link">Catálogo</a>
+        <a href="#mas-vendidos" class="mobile-nav-link">Más Vendidos</a>
+        <a href="#promociones" class="mobile-nav-link">Promociones</a>
+        <a href="#beneficios" class="mobile-nav-link">Beneficios</a>
+        <a href="#contacto" class="mobile-nav-link">Contacto</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO PRINCIPAL -->
+    <section id="inicio" class="hero">
+      <div class="hero__backdrop" aria-hidden="true">
+        <div class="hero__glow hero__glow--1"></div>
+        <div class="hero__glow hero__glow--2"></div>
+      </div>
+
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <span class="section-eyebrow">PALACIO CRISTAL · TU TIENDA DE CONFIANZA</span>
+          <h1 class="hero__title">
+            Destapa momentos <span>inolvidables</span> con tus bebidas favoritas
+          </h1>
+          <p class="hero__subtitle">
+            Whiskies, tequilas de agave, vodkas, cervezas bien frías y licores listos para tu reunión o evento.
+            Elige tus botellas y pide al instante por WhatsApp.
+          </p>
+          <div class="hero__cta">
+            <a href="#catalogo" class="btn btn--gold btn--lg">Explorar catálogo</a>
+            <a
+              href="https://wa.me/524427666207?text=%C2%A1Hola!%20Me%20gustar%C3%ADa%20recibir%20informaci%C3%B3n%20sobre%20los%20productos%20de%20PALACIO%20CRISTAL."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn--outline btn--lg"
+            >
+              Pedir por WhatsApp
+            </a>
+          </div>
+
+          <div class="hero__trust">
+            <div class="trust-pill">
+              <strong>100% Originales</strong>
+              <span>Sellos y marbetes verificados</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Atención Directa</strong>
+              <span>WhatsApp 442 766 6207</span>
+            </div>
+            <div class="trust-pill">
+              <strong>Entrega Segura +18</strong>
+              <span>Validación de INE al recibir</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__showcase">
+          <div class="showcase-card">
+            <div class="showcase-card__visual">
+              <img
+                src="assets/img/logo.jpg"
+                data-brand-logo
+                alt="PALACIO CRISTAL - Botella fría destapándose"
+                onerror="this.style.display='none';"
+              />
+              <div class="showcase-card__overlay">
+                <span class="showcase-card__tag">PALACIO CRISTAL</span>
+                <p id="hero-catalog-status">15 etiquetas disponibles en catálogo</p>
+                <a href="#catalogo" class="showcase-card__link">Explorar botellas →</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORÍAS DESTACADAS -->
+    <section id="categorias" class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">EXPLORA POR ESTILO</span>
+          <h2 class="section-title">Categorías Seleccionadas</h2>
+          <p class="section-subtitle">Selecciona cualquier categoría para filtrar al instante nuestro catálogo.</p>
+        </div>
+
+        <div id="categories-grid" class="categories-grid"></div>
+      </div>
+    </section>
+
+    <!-- MÁS VENDIDOS -->
+    <section id="mas-vendidos" class="section">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-eyebrow">PREFERIDOS DE PALACIO CRISTAL</span>
+            <h2 class="section-title">Productos Más Vendidos</h2>
+          </div>
+          <a href="#catalogo" class="btn btn--outline">Ver todo el catálogo</a>
+        </div>
+        <div id="bestsellers-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- PROMOCIONES Y PAQUETES ESPECIALES -->
+    <section id="promociones" class="section section--accent">
+      <div class="container">
+        <div class="section-head section-head--row">
+          <div>
+            <span class="section-eyebrow">OPORTUNIDADES Y PACKS</span>
+            <h2 class="section-title">Promociones y Paquetes Especiales</h2>
+          </div>
+          <button id="btn-filter-promos" class="btn btn--gold" type="button">Filtrar promociones en catálogo</button>
+        </div>
+        <div id="promos-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- RECOMENDADOS -->
+    <section id="recomendados" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">SELECCIÓN ESPECIAL</span>
+          <h2 class="section-title">Productos Recomendados</h2>
+        </div>
+        <div id="recommended-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- CATÁLOGO COMPLETO -->
+    <section id="catalogo" class="section section--soft">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">CATÁLOGO OFICIAL</span>
+          <h2 class="section-title">Catálogo Completo PALACIO CRISTAL</h2>
+          <p class="section-subtitle">
+            Busca por bebida, filtra por categoría, marca o rango de precio en pesos mexicanos (MXN).
+          </p>
+        </div>
+
+        <div class="catalog-controls" role="region" aria-label="Filtros del catálogo">
+          <div class="control-group control-group--search">
+            <label for="search-input" class="sr-only">Buscar bebida o marca</label>
+            <input
+              type="search"
+              id="search-input"
+              class="input"
+              placeholder="Buscar botella, marca, tipo de bebida..."
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="control-group">
+            <label for="filter-category" class="sr-only">Categoría</label>
+            <select id="filter-category" class="select">
+              <option value="all">Todas las categorías</option>
+            </select>
+          </div>
+
+          <div class="control-group">
+            <label for="filter-brand" class="sr-only">Marca</label>
+            <select id="filter-brand" class="select">
+              <option value="all">Todas las marcas</option>
+            </select>
+          </div>
+
+          <div class="control-group control-group--price">
+            <input type="number" id="filter-min-price" class="input" placeholder="Mín. MXN" min="0" />
+            <input type="number" id="filter-max-price" class="input" placeholder="Máx. MXN" min="0" />
+          </div>
+
+          <div class="control-group">
+            <label for="sort-products" class="sr-only">Ordenar por</label>
+            <select id="sort-products" class="select">
+              <option value="featured">Orden: Destacados</option>
+              <option value="price-asc">Precio: Menor a Mayor</option>
+              <option value="price-desc">Precio: Mayor a Menor</option>
+              <option value="name-asc">Nombre: A - Z</option>
+            </select>
+          </div>
+
+          <button id="btn-reset-filters" class="btn btn--outline" type="button">Limpiar filtros</button>
+        </div>
+
+        <div class="catalog-meta">
+          <span id="catalog-count">0 productos encontrados</span>
+        </div>
+
+        <div id="catalog-grid" class="products-grid"></div>
+      </div>
+    </section>
+
+    <!-- BENEFICIOS -->
+    <section id="beneficios" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-eyebrow">GARANTÍA PALACIO CRISTAL</span>
+          <h2 class="section-title">¿Por qué comprar con nosotros?</h2>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <span class="benefit-card__num">01</span>
+            <h3>Autenticidad Garantizada</h3>
+            <p>Botellas 100% originales, selladas de origen y con marbete fiscal vigente en México.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-card__num">02</span>
+            <h3>Pedido Ágil por WhatsApp</h3>
+            <p>Arma tu carrito o solicita cualquier botella directo al 442 766 6207 sin pasos complejos.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-card__num">03</span>
+            <h3>Empaque Seguro</h3>
+            <p>Cuidamos cada botella para que llegue intacta y lista para tu reunión o celebración.</p>
+          </article>
+          <article class="benefit-card">
+            <span class="benefit-card__num">04</span>
+            <h3>Venta Responsable (+18)</h3>
+            <p>Cumplimos la normativa mexicana solicitando INE o Pasaporte oficial al momento de entregar.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer id="contacto" class="footer">
+    <div class="container footer__grid">
+      <div class="footer__col">
+        <div class="brand">
+          <span class="brand__mark brand__mark--img">
+            <img src="assets/img/logo.jpg" data-brand-logo alt="Logo PALACIO CRISTAL" onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
+            <span class="brand__mark-fallback" style="display:none;">PC</span>
+          </span>
+          <span class="brand__text">
+            <strong>PALACIO CRISTAL</strong>
+            <small>Destilados, Cervezas y Licores</small>
+          </span>
+        </div>
+        <p class="footer__desc">
+          Tienda especializada en bebidas alcohólicas en México. Calidad, confianza y atención inmediata.
+        </p>
+        <p class="footer__warning">
+          <strong>ADVERTENCIA LEGAL:</strong> El abuso en el consumo de este producto es nocivo para la salud. Prohibida su venta a menores de 18 años.
+        </p>
+      </div>
+
+      <div class="footer__col">
+        <h4>Atención y Pedidos</h4>
+        <ul class="footer__list">
+          <li>
+            WhatsApp Oficial:
+            <a href="https://wa.me/524427666207" target="_blank" rel="noopener noreferrer">+52 442 766 6207</a>
+          </li>
+          <li>Pedidos directos vía catálogo o carrito</li>
+          <li>Verificación obligatoria de identificación (+18) en entrega</li>
+        </ul>
+      </div>
+
+      <div class="footer__col">
+        <h4>Información Legal</h4>
+        <ul class="footer__list">
+          <li><button type="button" class="link-btn" data-legal="terms">Términos y Condiciones</button></li>
+          <li><button type="button" class="link-btn" data-legal="privacy">Aviso de Privacidad</button></li>
+          <li><button type="button" class="link-btn" data-legal="responsible">Consumo Responsable y Entregas</button></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer__bottom">
+      <div class="container footer__bottom-inner">
+        <p>© <span id="current-year"></span> PALACIO CRISTAL. Todos los derechos reservados.</p>
+        <p>EVITA EL EXCESO · PROHIBIDA LA VENTA A MENORES DE 18 AÑOS</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+  <a
+    href="https://wa.me/524427666207?text=%C2%A1Hola!%20Estoy%20visitando%20PALACIO%20CRISTAL%20y%20me%20gustar%C3%ADa%20realizar%20un%20pedido."
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-float"
+    aria-label="Contactar a PALACIO CRISTAL por WhatsApp"
+  >
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .11 5.36.11 11.95c0 2.1.55 4.15 1.6 5.96L0 24l6.26-1.64a11.9 11.9 0 0 0 5.8 1.48h.01c6.59 0 11.95-5.36 11.95-11.95 0-3.19-1.24-6.19-3.5-8.41zM12.07 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.71.97.99-3.62-.23-.37a9.84 9.84 0 0 1-1.52-5.24c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.12 1.03 6.99 2.9a9.82 9.82 0 0 1 2.89 6.99c0 5.45-4.44 9.85-9.91 9.85zm5.43-7.41c-.3-.15-1.76-.87-2.04-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.69.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z"/>
+    </svg>
+    <span class="whatsapp-float__label">Pedir por WhatsApp</span>
+  </a>
+
+  <!-- CARRITO DE COMPRAS -->
+  <aside id="cart-drawer" class="drawer hidden" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+    <div class="drawer__backdrop" data-close-cart></div>
+    <div class="drawer__panel">
+      <div class="drawer__header">
+        <h2 id="cart-title">Tu Pedido · PALACIO CRISTAL</h2>
+        <button type="button" class="icon-btn" data-close-cart aria-label="Cerrar carrito">✕</button>
+      </div>
+
+      <div id="cart-items" class="drawer__body"></div>
+
+      <div class="drawer__footer">
+        <div class="cart-summary">
+          <div class="cart-summary__row">
+            <span>Subtotal</span>
+            <strong id="cart-subtotal">$0.00 MXN</strong>
+          </div>
+          <div class="cart-summary__row cart-summary__row--total">
+            <span>Total estimado</span>
+            <strong id="cart-total">$0.00 MXN</strong>
+          </div>
+          <p id="cart-price-note" class="cart-summary__note hidden">
+            * Incluye productos con precio por confirmar directamente en WhatsApp.
+          </p>
+        </div>
+
+        <label class="age-check">
+          <input type="checkbox" id="checkout-age-confirm" />
+          <span>Confirmo que soy mayor de 18 años y presentaré identificación oficial vigente (INE/Pasaporte) al recibir mi pedido.</span>
+        </label>
+
+        <button id="btn-checkout-whatsapp" class="btn btn--gold btn--full" type="button">
+          Finalizar pedido por WhatsApp
+        </button>
+        <button id="btn-clear-cart" class="btn btn--outline btn--full" type="button">
+          Vaciar carrito
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MODAL EDITOR DE PRECIOS, PDF Y CATÁLOGO -->
+  <div id="editor-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+    <div class="modal__backdrop" data-close-editor></div>
+    <div class="modal__panel modal__panel--wide">
+      <div class="modal__header">
+        <div>
+          <h2 id="editor-title">Editor de Catálogo, Precios y PDF</h2>
+          <p class="modal__subtitle">Edita precios en MXN, disponibilidad o importa tu logotipo y PDF original para vincular las 15 fotografías automáticamente.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-editor aria-label="Cerrar editor">✕</button>
+      </div>
+
+      <div class="modal__body">
+        <div class="media-importer">
+          <div class="media-importer__box">
+            <h4>1. Cargar Logotipo de PALACIO CRISTAL</h4>
+            <p>Selecciona tu imagen del logo (si aún no está en <code>assets/img/logo.jpg</code>):</p>
+            <input type="file" id="editor-logo-input" class="input" accept="image/*" />
+          </div>
+          <div class="media-importer__box">
+            <h4>2. Extraer imágenes originales desde tu PDF (15 pág.)</h4>
+            <p>Selecciona tu archivo PDF para vincular automáticamente las páginas 1–15 a cada botella:</p>
+            <input type="file" id="editor-pdf-input" class="input" accept="application/pdf" />
+            <div id="editor-pdf-status" class="media-importer__status"></div>
+            <button id="btn-download-extracted" type="button" class="btn btn--outline hidden" style="margin-top:0.5rem;">
+              Descargar las 15 imágenes (.jpg) para assets/img/
+            </button>
+          </div>
+        </div>
+
+        <hr class="divider" />
+
+        <form id="editor-add-form" class="editor-form">
+          <h3>Agregar otro producto al catálogo</h3>
+          <div class="editor-form__grid">
+            <input type="text" id="ed-name" class="input" placeholder="Nombre comercial *" required />
+            <input type="text" id="ed-brand" class="input" placeholder="Marca *" required />
+            <select id="ed-category" class="select" required></select>
+            <input type="text" id="ed-type" class="input" placeholder="Tipo (ej. Reposado, Scotch) *" required />
+            <input type="text" id="ed-ml" class="input" placeholder="Presentación (ej. 750 ml) *" required />
+            <input type="number" id="ed-price" class="input" placeholder="Precio MXN" min="0" step="0.01" />
+            <input type="file" id="ed-image-file" class="input" accept="image/*" />
+            <input type="text" id="ed-desc" class="input editor-form__full" placeholder="Descripción breve de la bebida *" required />
+          </div>
+          <div class="editor-form__checks">
+            <label><input type="checkbox" id="ed-available" checked /> Disponible</label>
+            <label><input type="checkbox" id="ed-bestseller" /> Más vendido</label>
+            <label><input type="checkbox" id="ed-promo" /> En promoción</label>
+            <label><input type="checkbox" id="ed-recommended" /> Recomendado</label>
+          </div>
+          <button type="submit" class="btn btn--gold">Agregar producto</button>
+        </form>
+
+        <hr class="divider" />
+
+        <div class="editor-list-head">
+          <h3>Productos cargados (precios editables en MXN)</h3>
+          <div class="editor-list-actions">
+            <button id="btn-export-catalog" class="btn btn--outline" type="button">Exportar JSON</button>
+            <button id="btn-reset-catalog" class="btn btn--outline" type="button">Restaurar precios base</button>
+          </div>
+        </div>
+        <div id="editor-products-list" class="editor-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LEGAL -->
+  <div id="legal-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="legal-title">
+    <div class="modal__backdrop" data-close-legal></div>
+    <div class="modal__panel">
+      <div class="modal__header">
+        <h2 id="legal-title">Información Legal</h2>
+        <button type="button" class="icon-btn" data-close-legal aria-label="Cerrar modal legal">✕</button>
+      </div>
+      <div id="legal-body" class="modal__body legal-content"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const STORE_CONFIG = {
+        storeName: "PALACIO CRISTAL",
+        logoPath: "assets/img/logo.jpg",
+        whatsappNumber: "524427666207",
+        whatsappBaseUrl: "https://wa.me/524427666207"
+      };
+
+      const CATEGORIES = [
+        "Tequila",
+        "Whisky",
+        "Ron",
+        "Vodka",
+        "Ginebra",
+        "Brandy",
+        "Vinos",
+        "Cervezas",
+        "Licores y cremas",
+        "Bebidas preparadas",
+        "Promociones y paquetes especiales"
+      ];
+
+      const INITIAL_CATALOG = [
+        {
+          id: "hpnotiq-liqueur-750",
+          pdfPage: 1,
+          name: "Licor Hpnotiq",
+          brand: "Hpnotiq",
+          category: "Licores y cremas",
+          type: "Licor de Vodka, Jugos Exóticos y Cognac",
+          ml: "750 ml",
+          description: "Licor francés icónico de color azul cristalino que combina vodka premium francés, jugos de frutas exóticas y un toque refinado de cognac (17% Alc. Vol.).",
+          price: 775.00,
+          image: "assets/img/producto-01-hpnotiq.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: true
+        },
+        {
+          id: "gran-malo-jamaica-750",
+          pdfPage: 2,
+          name: "Gran Malo Sabor Jamaica",
+          brand: "Gran Malo",
+          category: "Licores y cremas",
+          type: "Licor con Tequila sabor Jamaica",
+          ml: "750 ml",
+          description: "Atrevida fusión mexicana de tequila con intenso sabor natural a flor de jamaica, equilibrada y perfecta para disfrutarse bien fría en shots o coctelería (30% Alc. Vol.).",
+          price: 305.00,
+          image: "assets/img/producto-02-gran-malo-jamaica.jpg",
+          available: true,
+          bestseller: true,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "absolut-vodka-azul-750",
+          pdfPage: 3,
+          name: "Absolut Vodka Azul",
+          brand: "Absolut",
+          category: "Vodka",
+          type: "Vodka Sueco Clásico",
+          ml: "750 ml",
+          description: "Elaborado en Åhus, Suecia, con agua pura de manantial y trigo de invierno mediante destilación continua para un perfil limpio, suave y con carácter (40% Alc. Vol.).",
+          price: 351.00,
+          image: "assets/img/producto-03-absolut-vodka.jpg",
+          available: true,
+          bestseller: true,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "skyy-vodka-750",
+          pdfPage: 4,
+          name: "SKYY Vodka",
+          brand: "SKYY",
+          category: "Vodka",
+          type: "Vodka Cuádruple Destilado",
+          ml: "750 ml",
+          description: "Vodka estadounidense reconocido por su pureza excepcional y suavidad cristalina, ideal para coctelería contemporánea o servirse frío con hielo.",
+          price: 250.00,
+          image: "assets/img/producto-04-skyy-vodka.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "johnnie-walker-red-label-750",
+          pdfPage: 5,
+          name: "Johnnie Walker Red Label",
+          brand: "Johnnie Walker",
+          category: "Whisky",
+          type: "Blended Scotch Whisky",
+          ml: "750 ml",
+          description: "El whisky escocés más emblemático del mundo, con notas vibrantes de especias cálidas, manzana fresca, vainilla y un característico final ahumado.",
+          price: 376.00,
+          image: "assets/img/producto-05-jw-red-label.jpg",
+          available: true,
+          bestseller: true,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "cerveza-pacifico-clara-6pack",
+          pdfPage: 6,
+          name: "Cerveza Pacífico Clara (6 Pack)",
+          brand: "Pacífico",
+          category: "Cervezas",
+          type: "Cerveza Pilsner Clara (6 Latas)",
+          ml: "6 x 355 ml",
+          description: "Pack de 6 latas de Cerveza del Pacífico Clara originaria de Mazatlán, Sinaloa. Refrescante, ligera y balanceada (4.5% Alc. Vol.).",
+          price: 128.00,
+          image: "assets/img/producto-06-pacifico-clara-6pack.jpg",
+          available: true,
+          bestseller: false,
+          promo: true,
+          recommended: false
+        },
+        {
+          id: "gran-centenario-plata-700",
+          pdfPage: 7,
+          name: "Tequila Gran Centenario Plata",
+          brand: "Gran Centenario",
+          category: "Tequila",
+          type: "Tequila Blanco 100% de Agave",
+          ml: "700 ml",
+          description: "Tequila blanco 100% de agave azul seleccionado, reposado brevemente para lograr suavidad sedosa con notas frescas cítricas, herbales y de agave cocido.",
+          price: 330.00,
+          image: "assets/img/producto-07-centenario-plata.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "gran-centenario-reposado-700",
+          pdfPage: 8,
+          name: "Tequila Gran Centenario Reposado",
+          brand: "Gran Centenario",
+          category: "Tequila",
+          type: "Tequila Reposado 100% de Agave",
+          ml: "700 ml",
+          description: "Tequila 100% de agave reposado en barricas de roble blanco francés, con elegante tono dorado y notas de miel, vainilla, almendra y madera tostada.",
+          price: 239.00,
+          originalPrice: 315.00,
+          image: "assets/img/producto-08-centenario-reposado.jpg",
+          available: true,
+          bestseller: true,
+          promo: true,
+          recommended: true
+        },
+        {
+          id: "gran-malo-spicy-tamarindo-750",
+          pdfPage: 9,
+          name: "Gran Malo Spicy Tamarindo",
+          brand: "Gran Malo",
+          category: "Licores y cremas",
+          type: "Licor con Tequila sabor Tamarindo Picante",
+          ml: "750 ml",
+          description: "La icónica mezcla mexicana de tequila blanco con tamarindo agridulce y un toque especiado picosito que enciende cualquier celebración (30% Alc. Vol.).",
+          price: 299.50,
+          image: "assets/img/producto-09-gran-malo-tamarindo.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "bacardi-jamaiquita-700",
+          pdfPage: 10,
+          name: "Licor de Ron Bacardí Jamaiquita",
+          brand: "Bacardí",
+          category: "Licores y cremas",
+          type: "Licor de Ron sabor Jamaica y Arándano",
+          ml: "700 ml",
+          description: "Refrescante licor a base de ron Bacardí infusionado con notas frutales de flor de jamaica y arándano, ideal para tragos largos con agua mineral o refresco (20% Alc. Vol.).",
+          price: 245.00,
+          image: "assets/img/producto-10-bacardi-jamaiquita.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "jack-daniels-old-no7-700",
+          pdfPage: 11,
+          name: "Whiskey Jack Daniel's Old No. 7",
+          brand: "Jack Daniel's",
+          category: "Whisky",
+          type: "Tennessee Sour Mash Whiskey",
+          ml: "700 ml",
+          description: "Auténtico Tennessee Whiskey suavizado gota a gota a través de carbón de arce y añejado en barricas nuevas de roble blanco americano, con notas de caramelo y vainilla (40% Alc. Vol.).",
+          price: 573.00,
+          image: "assets/img/producto-11-jack-daniels-no7.jpg",
+          available: true,
+          bestseller: true,
+          promo: false,
+          recommended: true
+        },
+        {
+          id: "johnnie-walker-blue-label-750",
+          pdfPage: 12,
+          name: "Johnnie Walker Blue Label",
+          brand: "Johnnie Walker",
+          category: "Whisky",
+          type: "Blended Scotch Whisky Ultra Premium",
+          ml: "750 ml",
+          description: "Obra maestra de la destilería escocesa elaborada con whiskies raros y añejos de reservas irrepetibles. Terciopelado en boca con capas de miel, avellana, chocolate amargo y humo sutil (40% Alc. Vol.).",
+          price: 7682.00,
+          image: "assets/img/producto-12-jw-blue-label.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: true
+        },
+        {
+          id: "smirnoff-vodka-no21-750",
+          pdfPage: 13,
+          name: "Vodka Smirnoff No. 21",
+          brand: "Smirnoff",
+          category: "Vodka",
+          type: "Vodka Triple Destilado",
+          ml: "750 ml",
+          description: "Vodka clásico triple destilado y filtrado diez veces para obtener una pureza neutra, limpia y versátil para todo tipo de coctelería.",
+          price: 228.00,
+          image: "assets/img/producto-13-smirnoff-vodka.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "barullo-spicy-sandia-750",
+          pdfPage: 14,
+          name: "Barullo Spicy Sandía",
+          brand: "Barullo",
+          category: "Licores y cremas",
+          type: "Licor con Tequila sabor Sandía Picante",
+          ml: "750 ml",
+          description: "Licor mexicano elaborado con tequila y el sabor jugoso de sandía fresca equilibrado con un toque picante vibrante (30% Alc. Vol.).",
+          price: 339.00,
+          image: "assets/img/producto-14-barullo-sandia.jpg",
+          available: true,
+          bestseller: false,
+          promo: false,
+          recommended: false
+        },
+        {
+          id: "cerveza-modelo-especial-12pack",
+          pdfPage: 15,
+          name: "Cerveza Modelo Especial (12 Pack)",
+          brand: "Modelo",
+          category: "Cervezas",
+          type: "Cerveza Pilsner Lager (12 Latas)",
+          ml: "12 x 355 ml",
+          description: "Pack de 12 latas de 355 ml de Cerveza Modelo Especial, dorada, de cuerpo equilibrado, notas sutiles de malta y lúpulo noble con final limpio y refrescante.",
+          price: 265.00,
+          image: "assets/img/producto-15-modelo-especial-6pack.jpg",
+          available: true,
+          bestseller: false,
+          promo: true,
+          recommended: false
+        }
+      ];
+
+      const STORAGE_KEYS = {
+        AGE_VERIFIED: "pc_age_verified_v1",
+        CART: "pc_cart_v2",
+        CATALOG: "pc_custom_catalog_v2"
+      };
+
+      const DB_NAME = "PalacioCristalMediaDB";
+      const DB_STORE = "media";
+
+      let catalog = loadCatalog();
+      let cart = loadCart();
+      let mediaCache = {};
+
+      const filters = {
+        search: "",
+        category: "all",
+        brand: "all",
+        minPrice: "",
+        maxPrice: "",
+        sort: "featured"
+      };
+
+      function openMediaDB() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error("Sin IndexedDB"));
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(DB_STORE)) {
+              req.result.createObjectStore(DB_STORE);
+            }
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      async function saveMediaAsset(key, dataUrl) {
+        mediaCache[key] = dataUrl;
+        try {
+          const db = await openMediaDB();
+          await new Promise((resolve, reject) => {
+            const tx = db.transaction(DB_STORE, "readwrite");
+            tx.objectStore(DB_STORE).put(dataUrl, key);
+            tx.oncomplete = resolve;
+            tx.onerror = () => reject(tx.error);
+          });
+        } catch (_) {}
+      }
+
+      async function loadAllMediaAssets() {
+        try {
+          const db = await openMediaDB();
+          await new Promise((resolve) => {
+            const tx = db.transaction(DB_STORE, "readonly");
+            const req = tx.objectStore(DB_STORE).openCursor();
+            req.onsuccess = (e) => {
+              const cursor = e.target.result;
+              if (cursor) {
+                mediaCache[cursor.key] = cursor.value;
+                cursor.continue();
+              } else {
+                resolve();
+              }
+            };
+            req.onerror = () => resolve();
+          });
+        } catch (_) {}
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function formatMXN(value) {
+        if (value === null || value === undefined || value === "" || Number.isNaN(Number(value))) {
+          return null;
+        }
+        return new Intl.NumberFormat("es-MX", {
+          style: "currency",
+          currency: "MXN"
+        }).format(Number(value));
+      }
+
+      function getProductImageSrc(product) {
+        return mediaCache[product.id] || product.image || "";
+      }
+
+      function applyBrandLogo() {
+        const src = mediaCache["__brand_logo__"] || STORE_CONFIG.logoPath;
+        document.querySelectorAll("[data-brand-logo]").forEach((img) => {
+          img.src = src;
+          img.style.display = "block";
+          if (img.nextElementSibling) {
+            img.nextElementSibling.style.display = "none";
+          }
+        });
+      }
+
+      function buildProductWhatsAppUrl(product, qty) {
+        const formattedPrice = formatMXN(product.price);
+        const priceText = formattedPrice ? `${formattedPrice} MXN` : "Por confirmar";
+        const message = [
+          "¡Hola! Me interesa realizar un pedido.",
+          "",
+          `Producto: ${product.name}`,
+          `Precio: ${priceText}`,
+          `Cantidad: ${qty}`,
+          "",
+          "¿Me puedes proporcionar más información?"
+        ].join("\n");
+
+        return `${STORE_CONFIG.whatsappBaseUrl}?text=${encodeURIComponent(message)}`;
+      }
+
+      function showToast(msg) {
+        const toast = document.getElementById("toast");
+        toast.textContent = msg;
+        toast.classList.remove("hidden");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(() => toast.classList.add("hidden"), 3000);
+      }
+
+      function loadCatalog() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.CATALOG);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (_) {}
+        return JSON.parse(JSON.stringify(INITIAL_CATALOG));
+      }
+
+      function saveCatalog() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CATALOG, JSON.stringify(catalog));
+        } catch (_) {}
+      }
+
+      function loadCart() {
+        try {
+          const saved = localStorage.getItem(STORAGE_KEYS.CART);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (_) {}
+        return [];
+      }
+
+      function saveCart() {
+        try {
+          localStorage.setItem(STORAGE_KEYS.CART, JSON.stringify(cart));
+        } catch (_) {}
+      }
+
+      function initAgeGate() {
+        const gate = document.getElementById("age-gate");
+        const btnYes = document.getElementById("btn-age-yes");
+        const btnNo = document.getElementById("btn-age-no");
+        const denied = document.getElementById("age-gate-denied");
+        const actions = document.getElementById("age-gate-actions");
+
+        let verified = false;
+        try {
+          verified = sessionStorage.getItem(STORAGE_KEYS.AGE_VERIFIED) === "true";
+        } catch (_) {}
+
+        if (verified) {
+          gate.classList.add("hidden");
+          document.body.classList.remove("locked");
+        } else {
+          document.body.classList.add("locked");
+        }
+
+        btnYes.addEventListener("click", () => {
+          try {
+            sessionStorage.setItem(STORAGE_KEYS.AGE_VERIFIED, "true");
+          } catch (_) {}
+          gate.classList.add("hidden");
+          document.body.classList.remove("locked");
+        });
+
+        btnNo.addEventListener("click", () => {
+          actions.classList.add("hidden");
+          denied.classList.remove("hidden");
+        });
+      }
+
+      function renderCategories() {
+        const grid = document.getElementById("categories-grid");
+        const select = document.getElementById("filter-category");
+        const editorSelect = document.getElementById("ed-category");
+
+        grid.innerHTML = CATEGORIES.map((cat) => {
+          const count = catalog.filter((p) =>
+            cat === "Promociones y paquetes especiales"
+              ? (p.category === cat || p.promo === true)
+              : p.category === cat
+          ).length;
+
+          return `
+            <button type="button" class="category-card" data-category="${escapeHtml(cat)}">
+              <span class="category-card__title">${escapeHtml(cat)}</span>
+              <span class="category-card__count">${count} ${count === 1 ? "producto" : "productos"}</span>
+            </button>
+          `;
+        }).join("");
+
+        const optionsHtml = `<option value="all">Todas las categorías</option>` +
+          CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+        select.innerHTML = optionsHtml;
+        select.value = filters.category;
+
+        editorSelect.innerHTML = CATEGORIES.map((c) => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+        grid.querySelectorAll(".category-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            filters.category = btn.dataset.category;
+            select.value = filters.category;
+            renderCatalog();
+            document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+          });
+        });
+      }
+
+      function renderBrandFilter() {
+        const brandSelect = document.getElementById("filter-brand");
+        const brands = [...new Set(catalog.map((p) => p.brand).filter(Boolean))].sort((a, b) => a.localeCompare(b));
+        brandSelect.innerHTML = `<option value="all">Todas las marcas</option>` +
+          brands.map((b) => `<option value="${escapeHtml(b)}">${escapeHtml(b)}</option>`).join("");
+        brandSelect.value = brands.includes(filters.brand) ? filters.brand : "all";
+        if (!brands.includes(filters.brand)) filters.brand = "all";
+      }
+
+      function createProductCardHTML(product) {
+        const priceLabel = formatMXN(product.price);
+        const oldPriceLabel = formatMXN(product.originalPrice);
+        const available = product.available !== false;
+        const imgSrc = getProductImageSrc(product);
+
+        const badges = [];
+        if (product.promo) badges.push(`<span class="badge badge--gold">Promoción / Pack</span>`);
+        else if (product.bestseller) badges.push(`<span class="badge badge--gold">Más vendido</span>`);
+        if (!available) badges.push(`<span class="badge badge--out">No disponible</span>`);
+
+        return `
+          <article class="product-card" data-product-id="${escapeHtml(product.id)}">
+            <div class="product-card__media">
+              <div class="product-card__badges">${badges.join("")}</div>
+              <img
+                src="${escapeHtml(imgSrc)}"
+                alt="${escapeHtml(product.name)} - ${escapeHtml(product.brand)}"
+                loading="lazy"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+              />
+              <div class="product-card__img-missing" style="display:none;">
+                <strong>${escapeHtml(product.name)}</strong><br/>
+                <span>Carga tu PDF en <em>Editor / Precios</em> o guarda <code>${escapeHtml(product.image)}</code>.</span>
+              </div>
+            </div>
+            <div class="product-card__body">
+              <div class="product-card__meta">${escapeHtml(product.category)} · ${escapeHtml(product.type)}</div>
+              <h3 class="product-card__title">${escapeHtml(product.name)}</h3>
+              <div class="product-card__sub">${escapeHtml(product.brand)} · Presentación: ${escapeHtml(product.ml)}</div>
+              <p class="product-card__desc">${escapeHtml(product.description)}</p>
+
+              <div class="product-card__price ${priceLabel ? "" : "product-card__price--pending"}">
+                ${oldPriceLabel ? `<span class="price-old">${oldPriceLabel} MXN</span>` : ""}
+                ${priceLabel ? `${priceLabel} MXN` : "Precio por confirmar"}
+              </div>
+
+              ${available ? `
+                <div class="product-card__qty">
+                  <button type="button" class="qty-btn" data-qty-dec aria-label="Disminuir cantidad">−</button>
+                  <input type="number" class="qty-input" value="1" min="1" max="99" aria-label="Cantidad" />
+                  <button type="button" class="qty-btn" data-qty-inc aria-label="Aumentar cantidad">+</button>
+                </div>
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--gold btn--full" data-add-cart>Agregar al carrito</button>
+                  <a
+                    href="${escapeHtml(buildProductWhatsAppUrl(product, 1))}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--whatsapp btn--full"
+                    data-wa-link
+                  >
+                    Pedir por WhatsApp
+                  </a>
+                </div>
+              ` : `
+                <div class="product-card__actions">
+                  <button type="button" class="btn btn--outline btn--full" disabled>Producto temporalmente no disponible</button>
+                </div>
+              `}
+            </div>
+          </article>
+        `;
+      }
+
+      function bindProductCardEvents(container) {
+        container.querySelectorAll(".product-card").forEach((card) => {
+          const id = card.dataset.productId;
+          const product = catalog.find((p) => p.id === id);
+          if (!product) return;
+
+          const qtyInput = card.querySelector(".qty-input");
+          const decBtn = card.querySelector("[data-qty-dec]");
+          const incBtn = card.querySelector("[data-qty-inc]");
+          const addCartBtn = card.querySelector("[data-add-cart]");
+          const waLink = card.querySelector("[data-wa-link]");
+
+          if (!qtyInput) return;
+
+          const syncWaHref = () => {
+            const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+            qtyInput.value = qty;
+            if (waLink) waLink.href = buildProductWhatsAppUrl(product, qty);
+          };
+
+          decBtn?.addEventListener("click", () => {
+            qtyInput.value = Math.max(1, (parseInt(qtyInput.value, 10) || 1) - 1);
+            syncWaHref();
+          });
+
+          incBtn?.addEventListener("click", () => {
+            qtyInput.value = Math.min(99, (parseInt(qtyInput.value, 10) || 1) + 1);
+            syncWaHref();
+          });
+
+          qtyInput.addEventListener("change", syncWaHref);
+          addCartBtn?.addEventListener("click", () => {
+            const qty = Math.max(1, parseInt(qtyInput.value, 10) || 1);
+            addToCart(product.id, qty);
+          });
+        });
+      }
+
+      function renderHighlights() {
+        document.getElementById("hero-catalog-status").textContent =
+          `${catalog.length} etiquetas disponibles en catálogo`;
+
+        const sections = [
+          { id: "bestsellers-grid", items: catalog.filter((p) => p.bestseller) },
+          { id: "promos-grid", items: catalog.filter((p) => p.promo) },
+          { id: "recommended-grid", items: catalog.filter((p) => p.recommended) }
+        ];
+
+        sections.forEach(({ id, items }) => {
+          const el = document.getElementById(id);
+          if (items.length === 0) {
+            el.innerHTML = `<div class="empty-state"><p>Sin etiquetas marcadas en esta sección todavía.</p></div>`;
+          } else {
+            el.innerHTML = items.map(createProductCardHTML).join("");
+            bindProductCardEvents(el);
+          }
+        });
+      }
+
+      function renderCatalog() {
+        const grid = document.getElementById("catalog-grid");
+        const countEl = document.getElementById("catalog-count");
+
+        let filtered = catalog.filter((p) => {
+          if (filters.category !== "all") {
+            if (filters.category === "Promociones y paquetes especiales") {
+              if (p.category !== filters.category && !p.promo) return false;
+            } else if (p.category !== filters.category) {
+              return false;
+            }
+          }
+          if (filters.brand !== "all" && p.brand !== filters.brand) return false;
+
+          if (filters.search.trim()) {
+            const q = filters.search.trim().toLowerCase();
+            const haystack = `${p.name} ${p.brand} ${p.category} ${p.type} ${p.description}`.toLowerCase();
+            if (!haystack.includes(q)) return false;
+          }
+
+          const min = filters.minPrice !== "" ? Number(filters.minPrice) : null;
+          const max = filters.maxPrice !== "" ? Number(filters.maxPrice) : null;
+          if ((min !== null || max !== null) && (p.price === null || p.price === undefined || p.price === "")) {
+            return false;
+          }
+          if (min !== null && Number(p.price) < min) return false;
+          if (max !== null && Number(p.price) > max) return false;
+
+          return true;
+        });
+
+        if (filters.sort === "price-asc") {
+          filtered.sort((a, b) => (a.price ?? Infinity) - (b.price ?? Infinity));
+        } else if (filters.sort === "price-desc") {
+          filtered.sort((a, b) => (b.price ?? -Infinity) - (a.price ?? -Infinity));
+        } else if (filters.sort === "name-asc") {
+          filtered.sort((a, b) => a.name.localeCompare(b.name));
+        }
+
+        countEl.textContent = `${filtered.length} ${filtered.length === 1 ? "producto encontrado" : "productos encontrados"}`;
+
+        if (filtered.length === 0) {
+          grid.innerHTML = `<div class="empty-state"><h3>Sin coincidencias</h3><p>No encontramos bebidas con los filtros aplicados.</p></div>`;
+          return;
+        }
+
+        grid.innerHTML = filtered.map(createProductCardHTML).join("");
+        bindProductCardEvents(grid);
+      }
+
+      function addToCart(productId, qty) {
+        const product = catalog.find((p) => p.id === productId);
+        if (!product || product.available === false) return;
+
+        const existing = cart.find((item) => item.id === productId);
+        if (existing) existing.qty += qty;
+        else cart.push({ id: productId, qty });
+
+        saveCart();
+        renderCart();
+        showToast(`"${product.name}" agregado al carrito`);
+      }
+
+      function updateCartQty(productId, delta) {
+        const item = cart.find((i) => i.id === productId);
+        if (!item) return;
+        item.qty += delta;
+        if (item.qty <= 0) cart = cart.filter((i) => i.id !== productId);
+        saveCart();
+        renderCart();
+      }
+
+      function removeFromCart(productId) {
+        cart = cart.filter((i) => i.id !== productId);
+        saveCart();
+        renderCart();
+      }
+
+      function renderCart() {
+        const container = document.getElementById("cart-items");
+        const badge = document.getElementById("cart-badge");
+        const subtotalEl = document.getElementById("cart-subtotal");
+        const totalEl = document.getElementById("cart-total");
+        const noteEl = document.getElementById("cart-price-note");
+
+        badge.textContent = cart.reduce((acc, i) => acc + i.qty, 0);
+
+        if (cart.length === 0) {
+          container.innerHTML = `<p style="color: var(--text-muted); text-align:center; margin-top:2rem;">Tu carrito está vacío.</p>`;
+          subtotalEl.textContent = "$0.00 MXN";
+          totalEl.textContent = "$0.00 MXN";
+          noteEl.classList.add("hidden");
+          return;
+        }
+
+        let sum = 0;
+        let hasUnpriced = false;
+
+        container.innerHTML = cart.map((item) => {
+          const product = catalog.find((p) => p.id === item.id);
+          if (!product) return "";
+          const unitFormatted = formatMXN(product.price);
+          if (product.price !== null && product.price !== undefined && product.price !== "") {
+            sum += Number(product.price) * item.qty;
+          } else {
+            hasUnpriced = true;
+          }
+
+          return `
+            <div class="cart-item" data-cart-id="${escapeHtml(product.id)}">
+              <img class="cart-item__img" src="${escapeHtml(getProductImageSrc(product))}" alt="${escapeHtml(product.name)}" />
+              <div>
+                <div class="cart-item__top">
+                  <strong>${escapeHtml(product.name)}</strong>
+                  <button type="button" class="link-btn" data-remove-item aria-label="Eliminar">✕</button>
+                </div>
+                <small style="color:var(--text-muted);">${escapeHtml(product.ml)} · ${unitFormatted ? `${unitFormatted} c/u` : "Precio por confirmar"}</small>
+                <div class="cart-item__controls">
+                  <div>
+                    <button type="button" class="qty-btn" data-cart-dec>−</button>
+                    <span style="padding:0 0.5rem;">${item.qty}</span>
+                    <button type="button" class="qty-btn" data-cart-inc>+</button>
+                  </div>
+                  <strong>${unitFormatted ? `${formatMXN(Number(product.price) * item.qty)} MXN` : "Por confirmar"}</strong>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        const formattedSum = formatMXN(sum) || "$0.00";
+        subtotalEl.textContent = `${formattedSum} MXN`;
+        totalEl.textContent = `${formattedSum} MXN`;
+        noteEl.classList.toggle("hidden", !hasUnpriced);
+
+        container.querySelectorAll(".cart-item").forEach((row) => {
+          const id = row.dataset.cartId;
+          row.querySelector("[data-cart-dec]")?.addEventListener("click", () => updateCartQty(id, -1));
+          row.querySelector("[data-cart-inc]")?.addEventListener("click", () => updateCartQty(id, 1));
+          row.querySelector("[data-remove-item]")?.addEventListener("click", () => removeFromCart(id));
+        });
+      }
+
+      function checkoutWhatsApp() {
+        if (cart.length === 0) {
+          showToast("Agrega al menos una bebida al carrito.");
+          return;
+        }
+
+        if (!document.getElementById("checkout-age-confirm").checked) {
+          showToast("Debes confirmar que eres mayor de 18 años para continuar.");
+          return;
+        }
+
+        let sum = 0;
+        const lines = cart.map((item) => {
+          const p = catalog.find((prod) => prod.id === item.id);
+          if (!p) return "";
+          const unit = formatMXN(p.price);
+          if (p.price !== null && p.price !== undefined && p.price !== "") {
+            sum += Number(p.price) * item.qty;
+          }
+          return `• ${p.name} (${p.ml}) x${item.qty} — ${unit ? `${unit} MXN` : "Por confirmar"}`;
+        }).filter(Boolean);
+
+        const message = [
+          "¡Hola PALACIO CRISTAL! Me interesa finalizar el siguiente pedido:",
+          "",
+          ...lines,
+          "",
+          `Total estimado: ${formatMXN(sum) || "$0.00"} MXN`,
+          "Confirmación: Soy mayor de 18 años y presentaré identificación oficial vigente al recibir.",
+          "",
+          "¿Me puedes confirmar disponibilidad y detalles de entrega?"
+        ].join("\n");
+
+        window.open(`${STORE_CONFIG.whatsappBaseUrl}?text=${encodeURIComponent(message)}`, "_blank", "noopener,noreferrer");
+      }
+
+      let lastExtractedFiles = [];
+
+      async function ensurePdfJsLoaded() {
+        if (window.pdfjsLib) return window.pdfjsLib;
+        await new Promise((resolve, reject) => {
+          const s = document.createElement("script");
+          s.src = "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js";
+          s.onload = resolve;
+          s.onerror = () => reject(new Error("No se pudo cargar PDF.js (verifica tu conexión a Internet)."));
+          document.head.appendChild(s);
+        });
+        window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+          "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+        return window.pdfjsLib;
+      }
+
+      function initMediaImporters() {
+        document.getElementById("editor-logo-input").addEventListener("change", (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+          const reader = new FileReader();
+          reader.onload = async () => {
+            await saveMediaAsset("__brand_logo__", String(reader.result));
+            applyBrandLogo();
+            showToast("Logotipo de PALACIO CRISTAL actualizado");
+          };
+          reader.readAsDataURL(file);
+        });
+
+        document.getElementById("editor-pdf-input").addEventListener("change", async (e) => {
+          const file = e.target.files?.[0];
+          if (!file) return;
+
+          const status = document.getElementById("editor-pdf-status");
+          const dlBtn = document.getElementById("btn-download-extracted");
+          status.textContent = "Procesando páginas del PDF...";
+          lastExtractedFiles = [];
+
+          try {
+            const pdfjs = await ensurePdfJsLoaded();
+            const arrayBuffer = await file.arrayBuffer();
+            const pdf = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+
+            const total = Math.min(pdf.numPages, catalog.length);
+            for (let pageNum = 1; pageNum <= total; pageNum++) {
+              const page = await pdf.getPage(pageNum);
+              const viewport = page.getViewport({ scale: 1.5 });
+              const canvas = document.createElement("canvas");
+              const ctx = canvas.getContext("2d");
+              canvas.width = viewport.width;
+              canvas.height = viewport.height;
+              await page.render({ canvasContext: ctx, viewport }).promise;
+
+              const dataUrl = canvas.toDataURL("image/jpeg", 0.9);
+              const targetProduct = catalog.find((p) => p.pdfPage === pageNum) || catalog[pageNum - 1];
+              if (targetProduct) {
+                await saveMediaAsset(targetProduct.id, dataUrl);
+                const fileName = (targetProduct.image || `producto-${pageNum}.jpg`).split("/").pop();
+                lastExtractedFiles.push({ fileName, dataUrl });
+              }
+              status.textContent = `Extrayendo fotografía ${pageNum} de ${total}...`;
+            }
+
+            status.textContent = `¡Listo! Se vincularon ${total} fotografías originales del PDF.`;
+            dlBtn.classList.remove("hidden");
+            refreshAll();
+            showToast("Imágenes del PDF integradas correctamente");
+          } catch (err) {
+            status.textContent = `Error al leer PDF: ${err.message}`;
+          }
+        });
+
+        document.getElementById("btn-download-extracted").addEventListener("click", () => {
+          lastExtractedFiles.forEach((item, idx) => {
+            setTimeout(() => {
+              const a = document.createElement("a");
+              a.href = item.dataUrl;
+              a.download = item.fileName;
+              a.click();
+            }, idx * 180);
+          });
+        });
+      }
+
+      function openEditor() {
+        document.getElementById("editor-modal").classList.remove("hidden");
+        renderEditorList();
+      }
+
+      function closeEditor() {
+        document.getElementById("editor-modal").classList.add("hidden");
+      }
+
+      function renderEditorList() {
+        const list = document.getElementById("editor-products-list");
+        list.innerHTML = catalog.map((p) => `
+          <div class="editor-row" data-edit-id="${escapeHtml(p.id)}">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(p.brand)} · ${escapeHtml(p.category)}</div>
+            </div>
+            <input type="text" class="input" data-edit-ml value="${escapeHtml(p.ml)}" placeholder="Contenido (ml)" />
+            <input type="number" class="input" data-edit-price value="${p.price ?? ""}" placeholder="Precio MXN" min="0" step="0.01" />
+            <label style="font-size:0.82rem;">
+              <input type="checkbox" data-edit-avail ${p.available !== false ? "checked" : ""} /> Disponible
+            </label>
+            <button type="button" class="btn btn--outline" data-delete-prod>Eliminar</button>
+          </div>
+        `).join("");
+
+        list.querySelectorAll(".editor-row").forEach((row) => {
+          const id = row.dataset.editId;
+          const prod = catalog.find((p) => p.id === id);
+          if (!prod) return;
+
+          row.querySelector("[data-edit-ml]").addEventListener("change", (e) => {
+            prod.ml = e.target.value.trim() || "Por confirmar";
+            saveCatalog();
+            refreshAll();
+            showToast("Presentación actualizada");
+          });
+
+          row.querySelector("[data-edit-price]").addEventListener("change", (e) => {
+            const val = e.target.value.trim();
+            prod.price = val === "" ? null : Number(val);
+            saveCatalog();
+            refreshAll();
+            showToast("Precio MXN actualizado");
+          });
+
+          row.querySelector("[data-edit-avail]").addEventListener("change", (e) => {
+            prod.available = e.target.checked;
+            saveCatalog();
+            refreshAll();
+          });
+
+          row.querySelector("[data-delete-prod]").addEventListener("click", () => {
+            catalog = catalog.filter((p) => p.id !== id);
+            cart = cart.filter((c) => c.id !== id);
+            saveCatalog();
+            saveCart();
+            refreshAll();
+            renderEditorList();
+          });
+        });
+      }
+
+      function initEditorForm() {
+        const form = document.getElementById("editor-add-form");
+        form.addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const id = `prod-${Date.now()}`;
+          const fileInput = document.getElementById("ed-image-file");
+
+          if (fileInput.files && fileInput.files[0]) {
+            const dataUrl = await new Promise((resolve) => {
+              const reader = new FileReader();
+              reader.onload = () => resolve(String(reader.result || ""));
+              reader.onerror = () => resolve("");
+              reader.readAsDataURL(fileInput.files[0]);
+            });
+            if (dataUrl) await saveMediaAsset(id, dataUrl);
+          }
+
+          const rawPrice = document.getElementById("ed-price").value.trim();
+          catalog.unshift({
+            id,
+            name: document.getElementById("ed-name").value.trim(),
+            brand: document.getElementById("ed-brand").value.trim(),
+            category: document.getElementById("ed-category").value,
+            type: document.getElementById("ed-type").value.trim(),
+            ml: document.getElementById("ed-ml").value.trim(),
+            price: rawPrice === "" ? null : Number(rawPrice),
+            description: document.getElementById("ed-desc").value.trim(),
+            image: "",
+            available: document.getElementById("ed-available").checked,
+            bestseller: document.getElementById("ed-bestseller").checked,
+            promo: document.getElementById("ed-promo").checked,
+            recommended: document.getElementById("ed-recommended").checked
+          });
+
+          saveCatalog();
+          refreshAll();
+          renderEditorList();
+          form.reset();
+          showToast("Producto agregado al catálogo");
+        });
+
+        document.getElementById("btn-export-catalog").addEventListener("click", () => {
+          const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: "application/json" });
+          const url = URL.createObjectURL(blob);
+          const a = document.createElement("a");
+          a.href = url;
+          a.download = "catalog-palacio-cristal.json";
+          a.click();
+          URL.revokeObjectURL(url);
+        });
+
+        document.getElementById("btn-reset-catalog").addEventListener("click", () => {
+          localStorage.removeItem(STORAGE_KEYS.CATALOG);
+          catalog = JSON.parse(JSON.stringify(INITIAL_CATALOG));
+          refreshAll();
+          renderEditorList();
+          showToast("Catálogo restaurado con los precios base");
+        });
+      }
+
+      const LEGAL_TEXTS = {
+        terms: {
+          title: "Términos y Condiciones — PALACIO CRISTAL",
+          html: `
+            <p>El acceso y realización de pedidos en <strong>PALACIO CRISTAL</strong> se rige por la legislación aplicable en los Estados Unidos Mexicanos.</p>
+            <h3>1. Mayoría de edad obligatoria</h3>
+            <p>Queda estrictamente prohibida la venta y entrega de bebidas alcohólicas a menores de 18 años conforme a la Ley General de Salud.</p>
+            <h3>2. Pedidos y confirmación de precios</h3>
+            <p>Los pedidos se gestionan directamente vía WhatsApp al +52 442 766 6207. Los precios en pesos mexicanos (MXN) están sujetos a confirmación de inventario antes del envío.</p>
+            <h3>3. Verificación al recibir</h3>
+            <p>Es indispensable presentar identificación oficial vigente (INE o Pasaporte) al momento de la entrega.</p>
+          `
+        },
+        privacy: {
+          title: "Aviso de Privacidad",
+          html: `
+            <p>En cumplimiento con la Ley Federal de Protección de Datos Personales en Posesión de los Particulares (LFPDPPP), <strong>PALACIO CRISTAL</strong> utiliza los datos proporcionados vía WhatsApp únicamente para coordinar la entrega y verificar mayoría de edad.</p>
+            <p>No vendemos ni compartimos tus datos con terceros ajenos al envío de tu pedido.</p>
+          `
+        },
+        responsible: {
+          title: "Consumo Responsable y Política de Entregas",
+          html: `
+            <h3>EVITA EL EXCESO</h3>
+            <p><strong>PALACIO CRISTAL</strong> promueve el consumo moderado y responsable exclusivamente entre adultos.</p>
+            <ul>
+              <li>No entregamos a menores de 18 años ni en planteles escolares.</li>
+              <li>No se entregan pedidos a personas en estado de ebriedad evidente.</li>
+              <li>Respetamos horarios de venta vigentes y disposiciones de Ley Seca locales.</li>
+            </ul>
+          `
+        }
+      };
+
+      function openLegal(key) {
+        const data = LEGAL_TEXTS[key];
+        if (!data) return;
+        document.getElementById("legal-title").textContent = data.title;
+        document.getElementById("legal-body").innerHTML = data.html;
+        document.getElementById("legal-modal").classList.remove("hidden");
+      }
+
+      function refreshAll() {
+        renderCategories();
+        renderBrandFilter();
+        renderHighlights();
+        renderCatalog();
+        renderCart();
+      }
+
+      function bindEvents() {
+        document.getElementById("search-input").addEventListener("input", (e) => { filters.search = e.target.value; renderCatalog(); });
+        document.getElementById("filter-category").addEventListener("change", (e) => { filters.category = e.target.value; renderCatalog(); });
+        document.getElementById("filter-brand").addEventListener("change", (e) => { filters.brand = e.target.value; renderCatalog(); });
+        document.getElementById("filter-min-price").addEventListener("input", (e) => { filters.minPrice = e.target.value; renderCatalog(); });
+        document.getElementById("filter-max-price").addEventListener("input", (e) => { filters.maxPrice = e.target.value; renderCatalog(); });
+        document.getElementById("sort-products").addEventListener("change", (e) => { filters.sort = e.target.value; renderCatalog(); });
+
+        document.getElementById("btn-reset-filters").addEventListener("click", () => {
+          Object.assign(filters, { search: "", category: "all", brand: "all", minPrice: "", maxPrice: "", sort: "featured" });
+          document.getElementById("search-input").value = "";
+          document.getElementById("filter-category").value = "all";
+          document.getElementById("filter-brand").value = "all";
+          document.getElementById("filter-min-price").value = "";
+          document.getElementById("filter-max-price").value = "";
+          document.getElementById("sort-products").value = "featured";
+          renderCatalog();
+        });
+
+        document.getElementById("btn-filter-promos").addEventListener("click", () => {
+          filters.category = "Promociones y paquetes especiales";
+          document.getElementById("filter-category").value = filters.category;
+          renderCatalog();
+          document.getElementById("catalogo").scrollIntoView({ behavior: "smooth" });
+        });
+
+        const cartDrawer = document.getElementById("cart-drawer");
+        document.getElementById("btn-open-cart").addEventListener("click", () => cartDrawer.classList.remove("hidden"));
+        document.querySelectorAll("[data-close-cart]").forEach((el) => el.addEventListener("click", () => cartDrawer.classList.add("hidden")));
+        document.getElementById("btn-checkout-whatsapp").addEventListener("click", checkoutWhatsApp);
+        document.getElementById("btn-clear-cart").addEventListener("click", () => { cart = []; saveCart(); renderCart(); });
+
+        document.getElementById("btn-open-editor").addEventListener("click", openEditor);
+        document.querySelectorAll("[data-close-editor]").forEach((el) => el.addEventListener("click", closeEditor));
+
+        document.querySelectorAll("[data-legal]").forEach((btn) => btn.addEventListener("click", () => openLegal(btn.dataset.legal)));
+        document.querySelectorAll("[data-close-legal]").forEach((el) => el.addEventListener("click", () => document.getElementById("legal-modal").classList.add("hidden")));
+
+        const mobileBtn = document.getElementById("btn-mobile-menu");
+        const mobileDrawer = document.getElementById("mobile-drawer");
+        mobileBtn.addEventListener("click", () => {
+          const open = !mobileDrawer.classList.contains("hidden");
+          mobileDrawer.classList.toggle("hidden", open);
+          mobileBtn.setAttribute("aria-expanded", String(!open));
+        });
+        document.querySelectorAll(".mobile-nav-link").forEach((link) => link.addEventListener("click", () => mobileDrawer.classList.add("hidden")));
+      }
+
+      document.addEventListener("DOMContentLoaded", async () => {
+        document.getElementById("current-year").textContent = String(new Date().getFullYear());
+        initAgeGate();
+        await loadAllMediaAssets();
+        applyBrandLogo();
+        initMediaImporters();
+        initEditorForm();
+        bindEvents();
+        refreshAll();
+      });
+    })();
+  </script>
+</body>
+</html>
